@@ -1,4 +1,4 @@
-#include "game.h"
+#include "headers/game.h"
 
 int Game::init() {
     if (SDL_Init( SDL_INIT_EVERYTHING ) != 0) {

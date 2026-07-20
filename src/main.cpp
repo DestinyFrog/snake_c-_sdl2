@@ -4,9 +4,9 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 
-#include "game.h"
-#include "snake.h"
-#include "fruit.h"
+#include "headers/game.h"
+#include "headers/snake.h"
+#include "headers/fruit.h"
 
 std::random_device rd;
 std::mt19937 gen(rd());

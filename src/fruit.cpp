@@ -1,4 +1,4 @@
-#include "fruit.h"
+#include "headers/fruit.h"
 
 void Fruit::start(SDL_Renderer* render) {
     rect.w = config->unit;

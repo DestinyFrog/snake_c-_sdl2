@@ -1,4 +1,4 @@
-#include "snake.h"
+#include "headers/snake.h"
 
 void Snake::start(SDL_Renderer* render) {
     direction.x = 0;

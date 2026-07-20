@@ -5,6 +5,8 @@ struct Config {
     const int unit;
     const int rows;
     const int cols;
+    const int width;
+    const int height;
 };
 
 struct vec2 {
