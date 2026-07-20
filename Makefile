@@ -8,7 +8,7 @@ CXXFLAGS = -Wall -Wextra -std=c++17 `pkg-config --cflags sdl2 SDL2_image`
 LDFLAGS = `pkg-config --libs sdl2 SDL2_image`
 
 # Target executable name
-TARGET = game
+TARGET = game.out
 
 # Source files
 SRCS = src/*.cpp
