@@ -4,8 +4,13 @@ void Snake::start(SDL_Renderer* render) {
     direction.x = 0;
     direction.y = 0;
 
-    snake_part head = snake_part { x: 1, y: 1, angle: .0 };
-    body.push_back(head);
+    int mid_x = (int) config->cols/2;
+    int mid_y = (int) config->rows/2;
+    body = {
+        snake_part { x: mid_x, y: mid_y, angle: .0 },
+        snake_part { x: mid_x, y: mid_y + 1, angle: .0 },
+        snake_part { x: mid_x, y: mid_y + 2, angle: .0 },
+    };
 
     sprite = IMG_LoadTexture(render, "assets/snake.bmp");
 
@@ -31,11 +36,12 @@ void Snake::start(SDL_Renderer* render) {
 }
 
 void Snake::update() {
-    for (size_t i = body.size() - 1; i > 0; i--) {
-        body[i].x = body[i - 1].x;
-        body[i].y = body[i - 1].y;
-        body[i].angle = body[i - 1].angle;
-    }
+    if (direction.x != 0 || direction.y != 0)
+        for (size_t i = body.size() - 1; i > 0; i--) {
+            body[i].x = body[i - 1].x; 
+            body[i].y = body[i - 1].y;
+            body[i].angle = body[i - 1].angle;
+        }
 
     body[0].x += direction.x;
     body[0].y += direction.y;
@@ -119,8 +125,7 @@ void Snake::die() {
     direction.x = 0;
     direction.y = 0;
 
-    for (size_t i = 2; i < body.size(); i++)
-        body.pop_back();
+    body.erase(body.begin() + 3, body.end());
 }
 
 void Snake::end() {
